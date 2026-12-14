@@ -11,6 +11,16 @@ from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
 
 st.set_page_config(
+    
+# ===== THEME CONTROLLER =====
+
+if "theme" not in st.session_state:
+    st.session_state.theme = "Dark"
+
+st.session_state.theme = st.session_state.get(
+    "theme", "Dark"
+)
+
     page_title="NEXUS PRO",
     page_icon="⚡",
     layout="wide",
@@ -918,7 +928,173 @@ def show_card(row):
 
 # SIDEBAR NAVIGATION
 
+# ===== DYNAMIC THEME STYLES =====
+
+if st.session_state.theme == "Dark":
+
+    theme_css = """
+    <style>
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {
+        background: #080B14 !important;
+        color: #F8FAFC !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: #080B14 !important;
+    }
+
+    [data-testid="stSidebar"] {
+        background: #090D18 !important;
+        border-right: 1px solid #27334A !important;
+    }
+
+    .hero {
+        background: linear-gradient(
+            135deg,#26194C,#192B53,#103444
+        ) !important;
+        border: 1px solid #373052 !important;
+    }
+
+    .hero h1 { color: #FFFFFF !important; }
+    .hero p { color: #CBD5E1 !important; }
+
+    .metric {
+        background: linear-gradient(
+            145deg,#172136,#101725
+        ) !important;
+        border: 1px solid #29364D !important;
+    }
+
+    .metric-label { color: #94A3B8 !important; }
+    .metric-value { color: #C4B5FD !important; }
+    .metric-sub { color: #A78BFA !important; }
+
+    .class-card {
+        background: #121B2D !important;
+        border-color: #29364D !important;
+    }
+
+    .class-name { color: #FFFFFF !important; }
+    .class-info { color: #94A3B8 !important; }
+    .class-time { color: #C4B5FD !important; }
+
+    [data-testid="stPlotlyChart"] {
+        background: #111827 !important;
+        border: 1px solid #29364D !important;
+    }
+
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"] textarea {
+        background: #111827 !important;
+        color: white !important;
+        border-color: #374151 !important;
+    }
+
+    [data-testid="stAppViewContainer"] h1,
+    [data-testid="stAppViewContainer"] h2,
+    [data-testid="stAppViewContainer"] h3,
+    [data-testid="stAppViewContainer"] p {
+        color: #F8FAFC;
+    }
+
+    hr { border-color: #29364D !important; }
+    </style>
+    """
+
+else:
+
+    theme_css = """
+    <style>
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {
+        background: #FAF8F5 !important;
+        color: #292524 !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: #FAF8F5 !important;
+    }
+
+    [data-testid="stSidebar"] {
+        background: #F1ECE6 !important;
+        border-right: 1px solid #E5DDD5 !important;
+    }
+
+    .hero {
+        background: linear-gradient(
+            125deg,#F3E5DA,#EAD7C8,#F6EDE5
+        ) !important;
+        border: 1px solid #E6D4C5 !important;
+    }
+
+    .hero h1 { color: #382A24 !important; }
+    .hero p { color: #78645A !important; }
+
+    .metric {
+        background: linear-gradient(
+            145deg,#FFFFFF,#F8F3EE
+        ) !important;
+        border: 1px solid #EAE1D9 !important;
+    }
+
+    .metric-label { color: #8D7669 !important; }
+    .metric-value { color: #A65D42 !important; }
+    .metric-sub { color: #A77B66 !important; }
+
+    .class-card {
+        background: #FFFFFF !important;
+        border-color: #EAE1D9 !important;
+    }
+
+    .class-name { color: #382D27 !important; }
+    .class-info { color: #8C7C72 !important; }
+    .class-time { color: #B46A4A !important; }
+
+    [data-testid="stPlotlyChart"] {
+        background: #FFFFFF !important;
+        border: 1px solid #EAE1D9 !important;
+    }
+
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"] textarea {
+        background: #FFFFFF !important;
+        color: #292524 !important;
+        border-color: #E5D9CE !important;
+    }
+
+    [data-testid="stAppViewContainer"] h1,
+    [data-testid="stAppViewContainer"] h2,
+    [data-testid="stAppViewContainer"] h3 {
+        color: #302A27 !important;
+    }
+
+    [data-testid="stAppViewContainer"] p {
+        color: #70645E !important;
+    }
+
+    hr { border-color: #E7DDD5 !important; }
+    </style>
+    """
+
+st.markdown(theme_css, unsafe_allow_html=True)
+
+
 with st.sidebar:
+    
+    st.markdown("### APPEARANCE")
+
+    theme_choice = st.segmented_control(
+        "Choose theme",
+        options=["Dark", "Light"],
+        default=st.session_state.theme,
+        key="theme_selector"
+    )
+
+    if theme_choice != st.session_state.theme:
+        st.session_state.theme = theme_choice
+        st.rerun()
+
 
     st.markdown("""
     <div style="padding:15px 0 25px">
