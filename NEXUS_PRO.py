@@ -297,6 +297,194 @@ div[data-testid="stMetric"] {
 hr {
     border-color: var(--border);
 }
+
+/* ===== NEXUS PRO ANIMATION ENGINE ===== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.stApp {
+    animation: appFade 1s ease both;
+}
+
+@keyframes appFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated background glow */
+
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(124,58,237,.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(6,182,212,.10),
+            transparent 35%
+        ),
+        #080B14;
+    background-size: 150% 150%;
+    animation: backgroundMove 12s ease infinite alternate;
+}
+
+@keyframes backgroundMove {
+    from {
+        background-position: 0% 0%;
+    }
+    to {
+        background-position: 100% 100%;
+    }
+}
+
+/* Hero animation */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    animation: heroEnter .8s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 10px 45px rgba(124,58,237,.10);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    width: 40%;
+    height: 300%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.12),
+        transparent
+    );
+    transform: rotate(25deg);
+    animation: heroShine 6s ease-in-out infinite;
+}
+
+@keyframes heroShine {
+    0%, 65% { left: -60%; }
+    100% { left: 150%; }
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Metric cards */
+
+.metric {
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
+    animation: cardEnter .7s ease both;
+}
+
+.metric:hover {
+    transform: translateY(-8px);
+    border-color: rgba(167,139,250,.6);
+    box-shadow: 0 15px 40px rgba(124,58,237,.18);
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Timetable cards */
+
+.class-card {
+    transition: all .3s cubic-bezier(.2,.8,.2,1);
+    animation: cardEnter .6s ease both;
+}
+
+.class-card:hover {
+    transform: translateX(7px) scale(1.01);
+    background: #1B2942;
+    box-shadow: 0 10px 30px rgba(124,58,237,.15);
+}
+
+/* Buttons */
+
+div.stButton > button {
+    transition: all .25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+div.stButton > button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139,92,246,.25);
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    transition: all .3s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    transition: all .2s ease;
+    border-radius: 9px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(167,139,250,.12);
+    transform: translateX(4px);
+}
+
+/* Smooth headings */
+
+h1, h2, h3 {
+    animation: headingEnter .6s ease both;
+}
+
+@keyframes headingEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
