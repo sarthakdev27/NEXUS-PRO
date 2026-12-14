@@ -24,7 +24,7 @@ if "theme" not in st.session_state:
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
-)
+
 
 DB = "nexus_pro.db"
 
