@@ -760,6 +760,128 @@ hr {
     }
 }
 
+
+/* ===== NEXUS PRO PURE DARK MODE ===== */
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+.main {
+    background: #080B14 !important;
+    color: #F8FAFC !important;
+}
+
+[data-testid="stHeader"] {
+    background: #080B14 !important;
+}
+
+[data-testid="stSidebar"] {
+    background: #090D18 !important;
+    border-right: 1px solid #20283A !important;
+}
+
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] p {
+    color: #F8FAFC !important;
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #17132D,
+        #15213B,
+        #102B36
+    ) !important;
+    border: 1px solid #373052 !important;
+}
+
+.hero h1 {
+    color: #FFFFFF !important;
+}
+
+.hero p {
+    color: #CBD5E1 !important;
+}
+
+/* Metric cards */
+
+.metric {
+    background: linear-gradient(
+        145deg,
+        #151D30,
+        #0D1422
+    ) !important;
+    border: 1px solid #27334A !important;
+}
+
+.metric-label {
+    color: #94A3B8 !important;
+}
+
+.metric-value {
+    color: #C4B5FD !important;
+}
+
+.metric-sub {
+    color: #A78BFA !important;
+}
+
+/* Timetable */
+
+.class-card {
+    background: #121B2D !important;
+    border-color: #29364D !important;
+}
+
+.class-name {
+    color: #FFFFFF !important;
+}
+
+.class-info {
+    color: #94A3B8 !important;
+}
+
+.class-time {
+    color: #C4B5FD !important;
+}
+
+/* Inputs */
+
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+    background: #111827 !important;
+    color: white !important;
+    border-color: #374151 !important;
+}
+
+/* Tables */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: #111827 !important;
+    color: white !important;
+}
+
+/* Charts */
+
+[data-testid="stPlotlyChart"] {
+    background: #111827 !important;
+    border: 1px solid #29364D !important;
+}
+
+/* General containers */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: #29364D !important;
+}
+
+hr {
+    border-color: #29364D !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
