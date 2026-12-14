@@ -485,6 +485,281 @@ h1, h2, h3 {
     }
 }
 
+
+/* ======================================
+   NEXUS PRO - CLAUDE INSPIRED EXPERIENCE
+====================================== */
+
+/* WARM PREMIUM BACKGROUND */
+
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(217,119,87,.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(194,120,91,.08),
+            transparent 35%
+        ),
+        #FAF8F5 !important;
+    color: #292524 !important;
+    transition: background .6s ease;
+}
+
+/* MAIN TEXT */
+
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3 {
+    color: #302A27 !important;
+    font-family: 'DM Sans', sans-serif !important;
+    letter-spacing: -1px;
+}
+
+[data-testid="stAppViewContainer"] p {
+    color: #70645E;
+}
+
+/* PREMIUM SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background: #F1ECE6 !important;
+    border-right: 1px solid #E5DDD5;
+    box-shadow: 5px 0 30px rgba(80,55,40,.04);
+}
+
+[data-testid="stSidebar"] * {
+    color: #40352F;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 10px;
+    border-radius: 12px;
+    transition: all .3s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #E8DCD1;
+    transform: translateX(4px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #F3E5DA,
+        #EAD7C8,
+        #F6EDE5
+    ) !important;
+    border: 1px solid #E6D4C5;
+    border-radius: 24px;
+    padding: 38px;
+    box-shadow: 0 12px 40px rgba(120,75,45,.07);
+    animation: gentleEntrance .9s ease both;
+    transition: all .5s ease;
+}
+
+.hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 45px rgba(120,75,45,.12);
+}
+
+.hero small {
+    color: #A65D42 !important;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    color: #382A24 !important;
+    font-size: 38px;
+}
+
+.hero p {
+    color: #78645A !important;
+}
+
+/* SOFT SHIMMER */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255,255,255,.45),
+        transparent
+    );
+    animation: softShimmer 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes softShimmer {
+    0%, 70% { left: -100%; }
+    100% { left: 150%; }
+}
+
+/* METRIC CARDS */
+
+.metric {
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F8F3EE
+    ) !important;
+    border: 1px solid #EAE1D9;
+    border-radius: 19px;
+    box-shadow: 0 5px 20px rgba(80,55,40,.04);
+    transition: all .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.metric:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(120,75,45,.11);
+    border-color: #D8B9A4;
+}
+
+.metric-label {
+    color: #8D7669 !important;
+}
+
+.metric-value {
+    color: #A65D42 !important;
+}
+
+.metric-sub {
+    color: #A77B66 !important;
+}
+
+/* CLASS CARDS */
+
+.class-card {
+    background: #FFFFFF !important;
+    border: 1px solid #EAE1D9;
+    border-left: 4px solid #C47B5A;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(80,55,40,.04);
+    transition: all .35s ease;
+}
+
+.class-card:hover {
+    transform: translateY(-4px);
+    background: #FFFCF9 !important;
+    box-shadow: 0 12px 30px rgba(120,75,45,.10);
+}
+
+.class-time {
+    color: #B46A4A !important;
+}
+
+.class-name {
+    color: #382D27 !important;
+}
+
+.class-info {
+    color: #8C7C72 !important;
+}
+
+.day-title {
+    color: #A65D42 !important;
+    border-color: #E5D9CE;
+}
+
+/* BUTTONS */
+
+div.stButton > button {
+    background: #A65D42 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #A65D42 !important;
+    border-radius: 12px;
+    padding: 10px 18px;
+    transition: all .3s ease;
+}
+
+div.stButton > button:hover {
+    background: #884932 !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(166,93,66,.20);
+}
+
+/* INPUTS */
+
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stSelectbox"] div[data-baseweb="select"] {
+    background: #FFFFFF !important;
+    border-color: #E5D9CE !important;
+    border-radius: 11px !important;
+}
+
+/* METRIC WIDGETS */
+
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #EAE1D9;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+/* ANALYTICS */
+
+[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid #EAE1D9;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 5px 20px rgba(80,55,40,.04);
+    transition: all .3s ease;
+}
+
+[data-testid="stPlotlyChart"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(120,75,45,.09);
+}
+
+/* PAGE TRANSITIONS */
+
+[data-testid="stMainBlockContainer"] {
+    animation: gentleEntrance .65s ease both;
+}
+
+@keyframes gentleEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: #E7DDD5 !important;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
