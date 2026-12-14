@@ -11,15 +11,14 @@ from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
 
 st.set_page_config(
-    
+    page_title="NEXUS PRO",
+    layout="wide"
+)
+
 # ===== THEME CONTROLLER =====
 
 if "theme" not in st.session_state:
     st.session_state.theme = "Dark"
-
-st.session_state.theme = st.session_state.get(
-    "theme", "Dark"
-)
 
     page_title="NEXUS PRO",
     page_icon="⚡",
